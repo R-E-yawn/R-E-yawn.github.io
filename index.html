@@ -23,696 +23,150 @@
       font-display: swap;
     }
 
+    /* Same paper, ink and link colour as the blog posts. */
     :root {
-      --ink: #13181f;
-      --ink-2: #47525e;
-      --ink-3: #707c8a;
-      --paper: #f6f2ea;
-      --card-bg: #fffdf8;
-      --card-border: #e3dbcd;
-      --amber: #c77b28;
-      --amber-soft: rgba(199, 123, 40, .14);
-      --teal: #1d6f63;
-      --teal-soft: rgba(29, 111, 99, .12);
-      --blue: #1552a8;
-
-      --side-bg: #0c141c;
-      --side-card: rgba(255, 255, 255, .04);
-      --side-card-hover: rgba(255, 255, 255, .085);
-      --side-border: rgba(255, 255, 255, .09);
-      --side-ink: #f4efe6;
-      --side-ink-2: #aeb8c4;
-      --side-ink-3: #7f8d9c;
-
+      --ink: #16181d;
+      --ink-2: #4b5560;
+      --ink-3: #7c8792;
+      --link: #1552a8;
       --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     }
 
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      min-height: 100%;
-    }
-    html { scroll-behavior: smooth; }
     body {
+      margin: 0;
+      /* fine paper grain: an inline SVG noise tile over a near-white sheet */
+      background: #f8f8f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
       min-height: 100vh;
-      background: var(--paper);
       color: var(--ink);
-      font: 18px/1.7 var(--serif);
+      font: 18px/1.66 var(--serif);
       -webkit-font-smoothing: antialiased;
     }
+    a { color: var(--link); }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 
-    a:focus-visible {
-      outline: 2px solid var(--amber);
-      outline-offset: 3px;
-      border-radius: 6px;
-    }
-
-    .layout {
-      width: 100%;
-      min-height: 100vh;
-      display: grid;
-      grid-template-columns: clamp(324px, 26vw, 392px) minmax(0, 1fr);
-    }
-
-    /* ---------------- Left Research Sidebar ---------------- */
-    .sidebar {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(36px, 5vh, 56px) clamp(24px, 2.5vw, 36px) 34px;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(29, 111, 99, .22), transparent 46%),
-        radial-gradient(circle at 88% 92%, rgba(199, 123, 40, .14), transparent 48%),
-        var(--side-bg);
-      color: var(--side-ink);
-      border-right: 1px solid #18232f;
-    }
-
-    .sidebar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
-      background-size: 22px 22px;
-      pointer-events: none;
-    }
-
-    .sidebar-top,
-    .sidebar-foot {
-      position: relative;
-      z-index: 1;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-bottom: 34px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--side-border);
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #d68b38, #a95f18);
-      color: #0c141c;
-      font: 700 16px/1 var(--serif);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      letter-spacing: -.02em;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(199, 123, 40, .28);
-    }
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-    .brand-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--side-ink);
-      letter-spacing: -.008em;
-    }
-    .brand-sub {
-      font-family: var(--sans);
-      font-size: 11.5px;
-      color: var(--side-ink-3);
-      letter-spacing: .02em;
-    }
-
-    .eyebrow {
-      font-family: var(--sans);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-      margin: 0 0 16px;
-    }
-    .sidebar .eyebrow {
-      color: #d7a161;
-    }
-
-    .research-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .research-item {
-      position: relative;
-      border-radius: 11px;
-      background: var(--side-card);
-      border: 1px solid var(--side-border);
-      transition: background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
-    }
-    .research-item:hover {
-      background: var(--side-card-hover);
-      border-color: rgba(215, 161, 97, .42);
-      transform: translateX(3px);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .24);
-    }
-
-    .research-link {
-      display: block;
-      padding: 15px 16px;
-      text-decoration: none;
-      color: inherit;
-    }
-    .research-head {
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(40px, 10vh, 96px) 32px 64px;
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 64px;
     }
-    .research-link-title {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
-      font-size: 15.5px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--side-ink);
-      transition: color .15s ease;
-    }
-    .research-item:hover .research-link-title {
-      color: #f3c485;
-    }
-    .research-arrow {
-      font-family: var(--sans);
-      font-size: 14px;
-      color: var(--side-ink-3);
-      transition: transform .18s ease, color .18s ease;
-      flex-shrink: 0;
-    }
-    .research-item:hover .research-arrow {
-      color: #f3c485;
-      transform: translateX(3px);
-    }
-    .research-link-sub {
-      display: block;
-      margin-top: 6px;
-      font-size: 13.5px;
-      line-height: 1.46;
-      color: var(--side-ink-2);
-    }
+    .text { flex: 1 1 0; min-width: 0; }
 
-    .pill-dark {
-      font-family: var(--sans);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: #7ee3c0;
-      background: rgba(54, 184, 144, .16);
-      border: 1px solid rgba(126, 227, 192, .28);
-      padding: 2px 8px;
-      border-radius: 999px;
-      line-height: 1.4;
-      white-space: nowrap;
-    }
-
-    .research-item--ongoing {
-      padding: 15px 16px;
-      background: linear-gradient(180deg, rgba(29, 111, 99, .14), rgba(255, 255, 255, .035));
-      border-color: rgba(126, 227, 192, .22);
-    }
-    .research-item--ongoing .research-link {
-      padding: 0;
-    }
-    .update-sublink {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      width: 100%;
-      font-family: var(--sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #f0be7a;
-      text-decoration: none;
-      transition: color .15s ease;
-    }
-    .update-sublink:hover {
-      color: #ffe0b2;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .sidebar-foot {
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--side-border);
-      font-family: var(--sans);
-      font-size: 12px;
-      color: var(--side-ink-3);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #47c99b;
-      box-shadow: 0 0 0 3px rgba(71, 201, 155, .18);
-      flex-shrink: 0;
-    }
-
-    /* ---------------- Main Warm Editorial Area ---------------- */
-    .main {
-      position: relative;
-      padding: clamp(44px, 7vh, 84px) clamp(36px, 5.5vw, 88px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 86% 14%, rgba(214, 139, 56, .16), transparent 40%),
-        radial-gradient(circle at 12% 88%, rgba(29, 111, 99, .08), transparent 42%),
-        var(--paper);
-      overflow-x: hidden;
-    }
-
-    .main::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(rgba(19, 24, 31, .055) 1px, transparent 1px);
-      background-size: 26px 26px;
-      pointer-events: none;
-    }
-
-    .main-inner {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 1040px;
-      margin-inline: auto;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: clamp(32px, 4.5vw, 68px);
-      align-items: start;
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(199, 123, 40, .28);
-      font-family: var(--sans);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #8f5011;
-      letter-spacing: .02em;
-      margin-bottom: 18px;
-    }
-    .kicker-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
-
-    .name {
-      font: 700 clamp(44px, 4.4vw, 64px)/1.08 var(--serif);
-      letter-spacing: -.022em;
+    h1 {
       margin: 0;
-      color: var(--ink);
+      font-size: 40px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -.012em;
     }
+    .identity { margin: 4px 0 22px; color: var(--ink-2); }
+    .bio p { margin: 0 0 14px; }
+    strong { font-weight: 600; }
 
-    .accent-rule {
-      width: 56px;
-      height: 3.5px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--amber), var(--teal));
-      margin: 18px 0 26px;
+    h2 {
+      margin: 34px 0 10px;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -.004em;
     }
+    .research { list-style: none; margin: 0; padding: 0; }
+    .research li { margin: 0 0 18px; }
+    .research .title { font-size: 21px; font-weight: 600; }
+    .research .sub { display: block; color: var(--ink-2); }
+    .research .ongoing { margin-left: 8px; font-style: italic; color: var(--ink-2); }
 
-    .bio p {
-      margin: 0 0 18px;
-      font-size: clamp(18px, 1.28vw, 20.5px);
-      line-height: 1.72;
-      color: var(--ink);
-      max-width: 60ch;
-    }
-    .bio p:last-child {
-      margin-bottom: 0;
-    }
-    .bio strong {
-      font-weight: 600;
-      color: #0b1118;
-    }
-
-    /* ---------------- Top-Right Large Portrait ---------------- */
-    .portrait-col {
+    /* portrait with the three contact links under it, as on the blog posts */
+    .me {
+      flex: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
-      padding-top: 4px;
+      gap: 16px;
     }
-
-    .avatar-ring {
-      padding: 7px;
-      border-radius: 50%;
-      background: linear-gradient(145deg, rgba(214, 139, 56, .65), rgba(29, 111, 99, .38));
-      box-shadow:
-        0 20px 44px rgba(19, 24, 31, .16),
-        0 4px 12px rgba(199, 123, 40, .14);
-    }
-
     .avatar {
-      width: clamp(232px, 19.5vw, 296px);
-      height: clamp(232px, 19.5vw, 296px);
+      display: block;
+      width: 300px;
+      height: 300px;
       border-radius: 50%;
       object-fit: cover;
-      display: block;
-      border: 4px solid var(--card-bg);
+      border: 2px solid var(--ink);
     }
-
-    .social {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-    }
+    .social { display: flex; gap: 14px; align-items: center; }
     .social a {
       display: flex;
       align-items: center;
       justify-content: center;
       width: 40px;
       height: 40px;
-      color: var(--ink-2);
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      color: var(--ink-3);
       border-radius: 50%;
-      box-shadow: 0 2px 6px rgba(19, 24, 31, .06);
-      transition: color .16s ease, background .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
     }
-    .social a:hover,
-    .social a:focus-visible {
-      color: #fff;
-      background: var(--ink);
-      border-color: var(--ink);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(19, 24, 31, .18);
-    }
-    .social svg {
-      width: 18px;
-      height: 18px;
-      display: block;
-    }
+    .social a:hover, .social a:focus-visible { color: var(--ink); background: #eef1f5; }
+    .social svg { width: 22px; height: 22px; display: block; }
 
-    /* ---------------- Ongoing Research Feature Card ---------------- */
-    .ongoing {
-      margin-top: clamp(36px, 5vh, 52px);
-      padding: 28px 32px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-left: 4px solid var(--teal);
-      border-radius: 14px;
-      box-shadow: 0 8px 28px rgba(19, 24, 31, .055);
+    @media (max-width: 900px) {
+      .page { gap: 40px; }
+      .avatar { width: 220px; height: 220px; }
     }
-    .ongoing .eyebrow {
-      color: var(--teal);
-      margin-bottom: 10px;
-    }
-    .ongoing-header {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .ongoing-title {
-      font-size: clamp(22px, 1.65vw, 26px);
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 0;
-      color: var(--ink);
-    }
-    .ongoing-title a {
-      color: inherit;
-      text-decoration: none;
-    }
-    .ongoing-title a:hover {
-      color: var(--blue);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .pill-light {
-      font-family: var(--sans);
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: var(--teal);
-      background: var(--teal-soft);
-      border: 1px solid rgba(29, 111, 99, .24);
-      padding: 2px 9px;
-      border-radius: 999px;
-      line-height: 1.45;
-      white-space: nowrap;
-    }
-    .ongoing p {
-      margin: 0 0 20px;
-      font-size: clamp(16px, 1.1vw, 17.5px);
-      line-height: 1.65;
-      color: var(--ink-2);
-      max-width: 68ch;
-    }
-    .ongoing-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-family: var(--sans);
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 17px;
-      border-radius: 999px;
-      text-decoration: none;
-      transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease, box-shadow .16s ease;
-    }
-    .btn-primary {
-      background: var(--ink);
-      color: #fff;
-      border: 1px solid var(--ink);
-      box-shadow: 0 2px 8px rgba(19, 24, 31, .16);
-    }
-    .btn-primary:hover {
-      background: var(--teal);
-      border-color: var(--teal);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(29, 111, 99, .24);
-    }
-    .btn-secondary {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--card-border);
-    }
-    .btn-secondary:hover {
-      background: #efe7d9;
-      border-color: #cbbda6;
-      transform: translateY(-1px);
-    }
-
-    @media (max-width: 1080px) {
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 28px;
-      }
-      .portrait-col {
-        order: -1;
-        align-items: flex-start;
-        flex-direction: row;
-        align-items: center;
-        gap: 24px;
-        flex-wrap: wrap;
-      }
-      .avatar {
-        width: 196px;
-        height: 196px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-      .main {
-        order: 1;
-        padding: 32px 22px 36px;
-      }
-      .portrait-col {
-        flex-direction: column;
-        align-items: center;
-        gap: 16px;
-      }
-      .avatar {
-        width: 184px;
-        height: 184px;
-      }
-      .hero-copy {
-        text-align: left;
-      }
-      .name {
-        font-size: 38px;
-      }
-      .bio p {
-        font-size: 17px;
-      }
-      .ongoing {
-        padding: 22px 20px;
-      }
-      .sidebar {
-        order: 2;
-        padding: 32px 22px 40px;
-        border-right: 0;
-        border-top: 1px solid #18232f;
-      }
-      .brand {
-        display: none;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
+    @media (max-width: 700px) {
+      .page { flex-direction: column-reverse; align-items: stretch; gap: 26px; padding: 32px 22px 48px; }
+      .me { align-items: center; }
+      .avatar { width: 180px; height: 180px; }
+      h1 { font-size: 34px; }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar" aria-label="Research links">
-      <div class="sidebar-top">
-        <div class="brand">
-          <div class="brand-mark" aria-hidden="true">AT</div>
-          <div class="brand-text">
-            <span class="brand-name">Aryan Tyagi</span>
-            <span class="brand-sub">AI Research &middot; The Residency</span>
-          </div>
-        </div>
+  <div class="page">
+    <main class="text">
+      <h1>Aryan Tyagi</h1>
+      <p class="identity">AI Research &middot; The Residency</p>
 
-        <nav aria-label="Research">
-          <p class="eyebrow">Research</p>
-          <ul class="research-list">
-            <li class="research-item">
-              <a class="research-link" href="https://r-e-yawn.github.io/agentic-monitoring/">
-                <span class="research-head">
-                  <span class="research-link-title">Agentic Monitoring</span>
-                  <span class="research-arrow" aria-hidden="true">&rarr;</span>
-                </span>
-                <span class="research-link-sub">A More Effective Protocol for Detecting Cyberattacks</span>
-              </a>
-            </li>
-            <li class="research-item">
-              <a class="research-link" href="https://r-e-yawn.github.io/deception/">
-                <span class="research-head">
-                  <span class="research-link-title">Deception Without Lying</span>
-                  <span class="research-arrow" aria-hidden="true">&rarr;</span>
-                </span>
-                <span class="research-link-sub">Can a Lie Detector Catch an LLM That Misleads Without Lying?</span>
-              </a>
-            </li>
-            <li class="research-item research-item--ongoing">
-              <a class="research-link" href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/" target="_blank" rel="noopener">
-                <span class="research-head">
-                  <span class="research-link-title">
-                    InfoHazard Evaluations
-                    <span class="pill-dark">Ongoing</span>
-                  </span>
-                  <span class="research-arrow" aria-hidden="true">&#8599;</span>
-                </span>
-                <span class="research-link-sub">SPAR research project</span>
-              </a>
-              <a class="update-sublink" href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0" target="_blank" rel="noopener">
-                Most recent research update &#8599;
-              </a>
-            </li>
-          </ul>
-        </nav>
+      <div class="bio">
+        <p>Hi, I&rsquo;m Aryan. I&rsquo;m currently doing AI research at <strong>The Residency</strong>, and I&rsquo;m really interested in <strong>Applied AI</strong>.</p>
+        <p>My work focuses on practical ways to monitor, evaluate, and understand how AI systems behave in the real world, from examining long-horizon coding agents and testing deception detectors to evaluating infohazard risks.</p>
+        <p>Feel free to check out the research links on the left to read my blog posts or follow my ongoing work.</p>
       </div>
 
-      <div class="sidebar-foot">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>Applied AI &middot; Monitoring &middot; Evals</span>
-      </div>
-    </aside>
-
-    <main class="main">
-      <div class="main-inner">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="kicker">
-              <span class="kicker-dot" aria-hidden="true"></span>
-              AI Research &middot; The Residency
-            </span>
-            <h1 class="name">Aryan Tyagi</h1>
-            <div class="accent-rule" aria-hidden="true"></div>
-
-            <div class="bio">
-              <p>Hi, I&rsquo;m Aryan. I&rsquo;m currently doing AI research at <strong>The Residency</strong>, and I&rsquo;m really interested in <strong>Applied AI</strong>.</p>
-              <p>My work focuses on practical ways to monitor, evaluate, and understand how AI systems behave in the real world, from examining long-horizon coding agents and testing deception detectors to evaluating infohazard risks.</p>
-              <p>Feel free to check out the research links on the left to read my blog posts or follow my ongoing work.</p>
-            </div>
-          </div>
-
-          <div class="portrait-col">
-            <div class="avatar-ring">
-              <img class="avatar" src="assets/aryan.jpg" alt="Aryan Tyagi">
-            </div>
-            <nav class="social" aria-label="Contact Aryan Tyagi">
-              <a href="https://x.com/Aryan100100" title="@Aryan100100 on X" aria-label="X"
-                 target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </a>
-              <a href="https://www.linkedin.com/in/aryantyagi9" title="Aryan Tyagi on LinkedIn" aria-label="LinkedIn"
-                 target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>
-              </a>
-              <a href="mailto:aryantyagi1117@gmail.com" title="aryantyagi1117@gmail.com" aria-label="Email">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.4 4h19.2A1.4 1.4 0 0 1 23 5.4v13.2a1.4 1.4 0 0 1-1.4 1.4H2.4A1.4 1.4 0 0 1 1 18.6V5.4A1.4 1.4 0 0 1 2.4 4m9.6 8.03L21.2 6H2.8zM21.4 7.84l-8.92 5.84a.9.9 0 0 1-.96 0L2.6 7.84V18.4h18.8z"/></svg>
-              </a>
-            </nav>
-          </div>
-        </div>
-
-        <section class="ongoing" aria-labelledby="ongoing-heading">
-          <p class="eyebrow" id="ongoing-heading">Ongoing Research</p>
-          <div class="ongoing-header">
-            <h2 class="ongoing-title">
-              <a href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/" target="_blank" rel="noopener">InfoHazard Evaluations</a>
-            </h2>
-            <span class="pill-light">Ongoing</span>
-          </div>
-          <p>Investigating how AI models behave when exposed to infohazardous documents and situational awareness risks through SPAR.</p>
-          <div class="ongoing-links">
-            <a class="btn btn-primary" href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/" target="_blank" rel="noopener">InfoHazard Evaluations page &#8599;</a>
-            <a class="btn btn-secondary" href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0" target="_blank" rel="noopener">Most recent research update &#8599;</a>
-          </div>
-        </section>
-      </div>
+      <nav aria-labelledby="research-heading">
+        <h2 id="research-heading">Research</h2>
+        <ul class="research">
+          <li>
+            <a class="title" href="https://r-e-yawn.github.io/agentic-monitoring/">Agentic Monitoring</a>
+            <span class="sub">A More Effective Protocol for Detecting Cyberattacks</span>
+          </li>
+          <li>
+            <a class="title" href="https://r-e-yawn.github.io/deception/">Deception Without Lying</a>
+            <span class="sub">Can a Lie Detector Catch an LLM That Misleads Without Lying?</span>
+          </li>
+          <li>
+            <a class="title" href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0" target="_blank" rel="noopener">InfoHazard Evaluations</a><span class="ongoing">Ongoing</span>
+            <span class="sub">SPAR research project</span>
+            <a href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/" target="_blank" rel="noopener">Project context</a>
+          </li>
+        </ul>
+      </nav>
     </main>
+
+    <aside class="me">
+      <img class="avatar" src="assets/aryan.jpg" alt="Aryan Tyagi" width="420" height="420">
+      <nav class="social" aria-label="Contact Aryan Tyagi">
+        <a href="https://x.com/Aryan100100" title="@Aryan100100 on X" aria-label="X"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/aryantyagi9" title="Aryan Tyagi on LinkedIn" aria-label="LinkedIn"
+           target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>
+        </a>
+        <a href="mailto:aryantyagi1117@gmail.com" title="aryantyagi1117@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.4 4h19.2A1.4 1.4 0 0 1 23 5.4v13.2a1.4 1.4 0 0 1-1.4 1.4H2.4A1.4 1.4 0 0 1 1 18.6V5.4A1.4 1.4 0 0 1 2.4 4m9.6 8.03L21.2 6H2.8zM21.4 7.84l-8.92 5.84a.9.9 0 0 1-.96 0L2.6 7.84V18.4h18.8z"/></svg>
+        </a>
+      </nav>
+    </aside>
   </div>
 </body>
 </html>
