@@ -3,170 +3,63 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3e9">
   <title>Aryan Tyagi</title>
-  <meta name="description" content="Aryan Tyagi, AI Research at The Residency. Research blogs on agentic monitoring, LLM deception detection, and ongoing work on InfoHazard Evaluations.">
+  <meta name="description" content="Aryan Tyagi studies applied AI at The Residency, with research on agentic monitoring, deception detection, and infohazard evaluations.">
   <meta property="og:title" content="Aryan Tyagi">
-  <meta property="og:description" content="AI Research at The Residency. Exploring Applied AI, long-horizon coding agents, agentic monitoring, deception detection, and InfoHazard Evaluations.">
+  <meta property="og:description" content="Applied AI research on how to monitor, evaluate, and understand AI agents.">
   <meta property="og:type" content="website">
-  <style>
-    @font-face {
-      font-family: 'Source Serif 4';
-      src: url("assets/source-serif.woff2") format("woff2");
-      font-weight: 400 700;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Source Serif 4';
-      src: url("assets/source-serif-italic.woff2") format("woff2");
-      font-style: italic;
-      font-weight: 400;
-      font-display: swap;
-    }
-
-    /* Same paper, ink and link colour as the blog posts. */
-    :root {
-      --ink: #16181d;
-      --ink-2: #4b5560;
-      --ink-3: #7c8792;
-      --link: #1552a8;
-      --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      /* fine paper grain: an inline SVG noise tile over a near-white sheet */
-      background: #f8f8f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-      min-height: 100vh;
-      color: var(--ink);
-      font: 18px/1.66 var(--serif);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--link); }
-    a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-
-    .page {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: clamp(40px, 10vh, 96px) 32px 64px;
-      display: flex;
-      align-items: flex-start;
-      gap: 64px;
-    }
-    .text { flex: 1 1 0; min-width: 0; }
-
-    h1 {
-      margin: 0;
-      font-size: 40px;
-      line-height: 1.2;
-      font-weight: 700;
-      letter-spacing: -.012em;
-    }
-    .identity { margin: 4px 0 22px; color: var(--ink-2); }
-    .bio p { margin: 0 0 14px; }
-    strong { font-weight: 600; }
-
-    h2 {
-      margin: 34px 0 10px;
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: -.004em;
-    }
-    .research { list-style: none; margin: 0; padding: 0; }
-    .research li { margin: 0 0 18px; }
-    .research .title { font-size: 21px; font-weight: 600; }
-    .research .sub { display: block; color: var(--ink-2); }
-    .research .ongoing { margin-left: 8px; font-style: italic; color: var(--ink-2); }
-
-    /* portrait with the three contact links under it, as on the blog posts */
-    .me {
-      flex: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    .avatar {
-      display: block;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--ink);
-    }
-    .social { display: flex; gap: 14px; align-items: center; }
-    .social a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      color: var(--ink-3);
-      border-radius: 50%;
-    }
-    .social a:hover, .social a:focus-visible { color: var(--ink); background: #eef1f5; }
-    .social svg { width: 22px; height: 22px; display: block; }
-
-    @media (max-width: 900px) {
-      .page { gap: 40px; }
-      .avatar { width: 220px; height: 220px; }
-    }
-    @media (max-width: 700px) {
-      .page { flex-direction: column-reverse; align-items: stretch; gap: 26px; padding: 32px 22px 48px; }
-      .me { align-items: center; }
-      .avatar { width: 180px; height: 180px; }
-      h1 { font-size: 34px; }
-    }
-  </style>
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-  <div class="page">
-    <main class="text">
-      <h1>Aryan Tyagi</h1>
-      <p class="identity">AI Research &middot; The Residency</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="wordmark" href="./" aria-label="Aryan Tyagi home">Aryan Tyagi</a>
+      <a class="contact" href="mailto:aryantyagi1117@gmail.com">Contact <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
 
-      <div class="bio">
-        <p>Hi, I&rsquo;m Aryan. I&rsquo;m currently doing AI research at <strong>The Residency</strong>, and I&rsquo;m really interested in <strong>Applied AI</strong>.</p>
-        <p>My work focuses on practical ways to monitor, evaluate, and understand how AI systems behave in the real world, from examining long-horizon coding agents and testing deception detectors to evaluating infohazard risks.</p>
-        <p>Feel free to check out the research links on the left to read my blog posts or follow my ongoing work.</p>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="profile">
+        <div class="affiliation">
+          <img class="portrait" src="assets/aryan.jpg" width="420" height="420" alt="Portrait of Aryan Tyagi">
+          <p><span>AI Research</span>The Residency</p>
+        </div>
+        <h1 id="name">Aryan Tyagi</h1>
+        <p class="bio">I study how AI agents behave on long tasks, how to detect deception, and how to measure the risks of the information they share.</p>
+        <nav class="social" aria-label="Contact and profiles">
+          <a href="mailto:aryantyagi1117@gmail.com">Email</a>
+          <a href="https://github.com/R-E-yawn">GitHub</a>
+          <a href="https://www.linkedin.com/in/aryantyagi9">LinkedIn</a>
+          <a href="https://x.com/Aryan100100">X</a>
+        </nav>
       </div>
+      <figure class="office">
+        <img src="assets/quiet-office.webp" width="1200" height="800" fetchpriority="high" alt="A cluster of desks and vintage monitors in a quiet green office.">
+        <figcaption><a href="https://anushaacharya.com/">Office image via Anusha Acharya <span aria-hidden="true">↗</span></a></figcaption>
+      </figure>
+    </section>
 
-      <nav aria-labelledby="research-heading">
-        <h2 id="research-heading">Research</h2>
-        <ul class="research">
-          <li>
-            <a class="title" href="https://r-e-yawn.github.io/agentic-monitoring/">Agentic Monitoring</a>
-            <span class="sub">A More Effective Protocol for Detecting Cyberattacks</span>
-          </li>
-          <li>
-            <a class="title" href="https://r-e-yawn.github.io/deception/">AI Agent Deception (Among Us)</a>
-            <span class="sub">Can a Lie Detector Catch an AI Agent That Misleads Without Lying?</span>
-          </li>
-          <li>
-            <a class="title" href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0" target="_blank" rel="noopener">InfoHazard Evaluations</a><span class="ongoing">Ongoing</span>
-            <span class="sub">SPAR research project</span>
-            <a href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/" target="_blank" rel="noopener">Project context</a>
-          </li>
-        </ul>
-      </nav>
-    </main>
-
-    <aside class="me">
-      <img class="avatar" src="assets/aryan.jpg" alt="Aryan Tyagi" width="420" height="420">
-      <nav class="social" aria-label="Contact Aryan Tyagi">
-        <a href="https://x.com/Aryan100100" title="@Aryan100100 on X" aria-label="X"
-           target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/aryantyagi9" title="Aryan Tyagi on LinkedIn" aria-label="LinkedIn"
-           target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13M7.12 20.45H3.55V9h3.57zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>
-        </a>
-        <a href="mailto:aryantyagi1117@gmail.com" title="aryantyagi1117@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.4 4h19.2A1.4 1.4 0 0 1 23 5.4v13.2a1.4 1.4 0 0 1-1.4 1.4H2.4A1.4 1.4 0 0 1 1 18.6V5.4A1.4 1.4 0 0 1 2.4 4m9.6 8.03L21.2 6H2.8zM21.4 7.84l-8.92 5.84a.9.9 0 0 1-.96 0L2.6 7.84V18.4h18.8z"/></svg>
-        </a>
-      </nav>
-    </aside>
-  </div>
+    <section id="research" class="research" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <ul class="projects">
+        <li>
+          <h3><a href="https://r-e-yawn.github.io/agentic-monitoring/">Agentic Monitoring<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
+          <p>Can a monitor catch more cyberattacks when it can investigate an agent’s actions?</p>
+        </li>
+        <li>
+          <h3><a href="https://r-e-yawn.github.io/deception/">AI Agent Deception (Among Us)<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
+          <p>Can a lie detector catch an AI agent that misleads without lying?</p>
+        </li>
+        <li>
+          <h3><a href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0">InfoHazard Evaluations<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
+          <p>Ongoing research with SPAR. <a class="context" href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/">Project context</a></p>
+        </li>
+      </ul>
+    </section>
+  </main>
 </body>
 </html>
