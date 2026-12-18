@@ -3,63 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f3e9">
+  <meta name="theme-color" content="#f3f1e8">
   <title>Aryan Tyagi</title>
   <meta name="description" content="Aryan Tyagi studies applied AI at The Residency, with research on agentic monitoring, deception detection, and infohazard evaluations.">
   <meta property="og:title" content="Aryan Tyagi">
   <meta property="og:description" content="Applied AI research on how to monitor, evaluate, and understand AI agents.">
   <meta property="og:type" content="website">
-  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="preload" href="assets/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/home.css?v=3">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="wordmark" href="./" aria-label="Aryan Tyagi home">Aryan Tyagi</a>
-      <a class="contact" href="mailto:aryantyagi1117@gmail.com">Contact <span aria-hidden="true">↗</span></a>
-    </div>
+  <a class="skip-link" href="#main">skip to the content</a>
+  <header class="portfolio-header">
+    <a class="portfolio-wordmark" aria-label="Aryan Tyagi, home" href="./">ARYAN TYAGI <span aria-hidden="true">AT</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#research">Research</a>
+      <a href="mailto:aryantyagi1117@gmail.com">Contact ↗</a>
+    </nav>
   </header>
 
-  <main id="main" class="wrap">
-    <section class="intro" aria-labelledby="name">
-      <div class="profile">
-        <div class="affiliation">
-          <img class="portrait" src="assets/aryan.jpg" width="420" height="420" alt="Portrait of Aryan Tyagi">
-          <p><span>AI Research</span>The Residency</p>
+  <main id="main" tabindex="-1" class="portfolio-page">
+    <div class="b-shell">
+      <aside class="b-side" aria-label="Aryan Tyagi">
+        <div class="b-photo">
+          <img class="b-office" src="assets/quiet-office.webp" width="1200" height="800" fetchpriority="high" alt="A cluster of desks and vintage monitors in a quiet green office.">
+          <img class="b-portrait" src="assets/aryan.jpg" width="112" height="112" alt="Aryan Tyagi">
         </div>
-        <h1 id="name">Aryan Tyagi</h1>
-        <p class="bio">I study how AI agents behave on long tasks, how to detect deception, and how to measure the risks of the information they share.</p>
-        <nav class="social" aria-label="Contact and profiles">
+        <p class="portfolio-label b-file">PERSONNEL FILE · NO. AT—01</p>
+        <h1>Aryan Tyagi<span>.</span></h1>
+        <p class="b-tag">Monitoring, deception detection and infohazard evals for AI agents.</p>
+        <p class="b-contact">
           <a href="mailto:aryantyagi1117@gmail.com">Email</a>
           <a href="https://github.com/R-E-yawn">GitHub</a>
           <a href="https://www.linkedin.com/in/aryantyagi9">LinkedIn</a>
           <a href="https://x.com/Aryan100100">X</a>
-        </nav>
-      </div>
-      <figure class="office">
-        <img src="assets/quiet-office.webp" width="1200" height="800" fetchpriority="high" alt="A cluster of desks and vintage monitors in a quiet green office.">
-        <figcaption><a href="https://anushaacharya.com/">Office image via Anusha Acharya <span aria-hidden="true">↗</span></a></figcaption>
-      </figure>
-    </section>
+        </p>
+      </aside>
 
-    <section id="research" class="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research</h2>
-      <ul class="projects">
-        <li>
-          <h3><a href="https://r-e-yawn.github.io/agentic-monitoring/">Agentic Monitoring<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
-          <p>Can a monitor catch more cyberattacks when it can investigate an agent’s actions?</p>
-        </li>
-        <li>
-          <h3><a href="https://r-e-yawn.github.io/deception/">AI Agent Deception (Among Us)<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
-          <p>Can a lie detector catch an AI agent that misleads without lying?</p>
-        </li>
-        <li>
-          <h3><a href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0">InfoHazard Evaluations<span class="project-arrow" aria-hidden="true">↗</span></a></h3>
-          <p>Ongoing research with SPAR. <a class="context" href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/">Project context</a></p>
-        </li>
-      </ul>
-    </section>
+      <div class="b-main">
+        <section class="b-bio" aria-label="About">
+          <p>I study how AI agents behave on long tasks, how to detect deception, and how to measure the risks of the information they share.</p>
+          <p>I do applied AI research at The Residency. Right now I’m testing whether a monitor that can investigate an agent’s actions, instead of just reading them, catches attacks a passive monitor misses. Alongside that, I study how AI agents mislead each other in games of Among Us, and I’m building infohazard evaluations with SPAR.</p>
+        </section>
+
+        <section id="research" class="b-section" aria-labelledby="research-heading">
+          <h2 id="research-heading">Research</h2>
+          <ul>
+            <li class="b-row">
+              <span class="b-meta">Write-up</span>
+              <div>
+                <h3><a href="https://r-e-yawn.github.io/agentic-monitoring/">Agentic Monitoring</a></h3>
+                <p>Can a monitor catch more cyberattacks when it can investigate an agent’s actions?</p>
+                <p class="b-links"><a href="https://r-e-yawn.github.io/agentic-monitoring/">Read the write-up ↗</a></p>
+              </div>
+            </li>
+            <li class="b-row">
+              <span class="b-meta">Write-up</span>
+              <div>
+                <h3><a href="https://r-e-yawn.github.io/deception/">AI Agent Deception (Among Us)</a></h3>
+                <p>Can a lie detector catch an AI agent that misleads without lying?</p>
+                <p class="b-links"><a href="https://r-e-yawn.github.io/deception/">Read the write-up ↗</a></p>
+              </div>
+            </li>
+            <li class="b-row">
+              <span class="b-meta">SPAR</span>
+              <div>
+                <h3><a href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0">InfoHazard Evaluations</a></h3>
+                <p>Ongoing research with SPAR.</p>
+                <p class="b-links"><a href="https://docs.google.com/document/d/1pGgZC-rOWttlgVDw0kUamn2KsjbOvfWKPOX2a3umuPs/edit?tab=t.0">Research doc ↗</a><a href="https://sparai.org/projects/f26/recTgCdQR8ZQVhNI0/">Project context ↗</a></p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <p class="b-thesis">My research comes back to one question: when an AI agent does something it shouldn’t, what would it take for us to notice?</p>
+        <footer class="portfolio-footer">
+          <span>ARYAN TYAGI · PERSONAL ARCHIVE</span>
+          <a href="https://anushaacharya.com/">Office image via Anusha Acharya ↗</a>
+        </footer>
+      </div>
+    </div>
   </main>
 </body>
 </html>
