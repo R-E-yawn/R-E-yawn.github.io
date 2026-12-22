@@ -85,29 +85,24 @@ body {
 
 .b-shell {
   display: grid;
-  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
-  gap: 72px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 48px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4vw;
+  min-height: 100%;
+  padding: clamp(24px, 4vh, 60px) 4vw;
 }
 
 /* Left column */
 .b-side {
   display: flex;
   flex-direction: column;
-  height: calc(100svh - 72px);
-  min-height: 560px;
-  padding: 48px 0 36px;
-  position: sticky;
-  top: 0;
 }
 .b-photo {
   position: relative;
-  aspect-ratio: 4 / 3;
+  flex: 1;
+  min-height: clamp(200px, 32vh, 380px);
   background: #647f64;
   border-radius: 4px;
-  margin-bottom: 44px;
+  margin-bottom: clamp(44px, 4vw, 72px);
 }
 .b-office {
   position: absolute;
@@ -121,17 +116,18 @@ body {
 .b-portrait {
   position: absolute;
   z-index: 1;
-  bottom: -30px;
-  left: 20px;
-  width: 112px;
-  height: 112px;
+  bottom: clamp(-44px, -2.5vw, -30px);
+  left: clamp(20px, 2vw, 40px);
+  width: clamp(112px, 9vw, 180px);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   border: 5px solid #f3f1e8;
   border-radius: 4px;
 }
 .b-file { color: #7a887c; margin: 0 0 8px; }
 .b-side h1 {
-  font-size: 42px;
+  font-size: clamp(42px, 4.2vw, 88px);
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: -.045em;
@@ -142,48 +138,48 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
-  margin: auto 0 0;
-  padding-top: 24px;
-  font-size: 14px;
+  margin-top: 8px;
+  font-size: clamp(14px, 1.1vw, 20px);
 }
 .b-contact a { text-decoration: underline #9aa79a; }
 
 /* Right column */
-.b-main { min-width: 0; padding: 48px 0 36px; }
-.b-section { scroll-margin-top: 24px; }
+.b-main { min-width: 0; display: flex; }
+.b-section { flex: 1; display: flex; flex-direction: column; scroll-margin-top: 24px; }
+.b-section ul { flex: 1; display: grid; grid-auto-rows: 1fr; }
 .b-section > h2 {
   color: #9b4a31;
   letter-spacing: .1em;
   text-transform: uppercase;
   margin: 0 0 14px;
-  font: 12px ui-monospace, monospace;
+  font: clamp(12px, .95vw, 17px) ui-monospace, monospace;
 }
 .b-row {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 20px;
-  margin: 0 -14px;
-  padding: 12px 14px;
-  border-radius: 4px;
+  grid-template-columns: clamp(68px, 6.5vw, 132px) minmax(0, 1fr);
+  align-content: center;
+  gap: clamp(16px, 2vw, 40px);
+  padding: clamp(14px, 2vh, 30px) 0;
+  border-top: 1px solid #233c3426;
   transition: background .15s;
 }
 .b-row:hover { background: #e9ece2; }
-.b-meta { color: #7a887c; padding-top: 3px; font-size: 13px; }
-.b-row h3 { font-size: 17px; font-weight: 500; letter-spacing: -.01em; margin: 0 0 3px; }
+.b-meta { color: #68776c; padding-top: .3em; font-size: clamp(13px, 1vw, 18px); }
+.b-row h3 { font-size: clamp(22px, 2vw, 42px); line-height: 1.2; font-weight: 500; letter-spacing: -.025em; margin: 0 0 6px; }
 .b-row h3 a { text-decoration: none; }
 .b-row h3 a:hover { text-decoration: underline #9b4a31; }
-.b-row p { color: #4a5d50; margin: 0; font-size: 15px; line-height: 1.6; }
-.b-row p.b-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; font-size: 13px; }
+.b-row p { color: #4a5d50; margin: 0; max-width: 58ch; font-size: clamp(16px, 1.25vw, 24px); line-height: 1.5; }
+.b-row p.b-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: clamp(14px, 1.05vw, 19px); }
 .b-row p.b-links a { color: #9b4a31; text-decoration: none; }
 .b-row p.b-links a:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
-  .b-shell { display: block; padding: 0 20px; }
-  .b-side { height: auto; min-height: 0; padding: 24px 0 0; position: static; }
-  .b-photo { margin-bottom: 40px; }
-  .b-contact { margin: 16px 0 0; padding-top: 0; }
+  .b-shell { display: block; padding: 24px 20px 36px; }
+  .b-photo { flex: none; min-height: 0; aspect-ratio: 16 / 9; margin-bottom: 40px; }
+  .b-contact { margin-top: 16px; }
   .b-main { padding-top: 32px; }
-  .b-row { grid-template-columns: 1fr; gap: 2px; }
+  .b-section ul { display: block; }
+  .b-row { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
 }
 
 @media (max-width: 700px) {
