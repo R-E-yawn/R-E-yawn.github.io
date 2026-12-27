@@ -165,7 +165,7 @@ body {
 .b-row:hover { background: #e9ece2; }
 .b-row-with-thumbnail { grid-template-columns: 5rem minmax(0, 1fr) min(24%, 11.25rem); }
 .b-thumbnail { display: block; align-self: center; border-radius: 4px; }
-.b-thumbnail img { width: 100%; height: auto; border-radius: inherit; }
+.b-thumbnail img { width: 100%; height: auto; border: 1px solid #000; border-radius: inherit; }
 .b-meta { color: #68776c; padding-top: .3em; font-size: .875rem; }
 .b-row h3 { font-size: 1.375rem; line-height: 1.25; font-weight: 500; letter-spacing: -.025em; margin: 0 0 6px; }
 .b-row h3 a { text-decoration: none; }
